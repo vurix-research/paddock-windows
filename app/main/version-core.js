@@ -24,4 +24,11 @@ function nuevaDe(actual, j) {
   return { version: v, url };
 }
 
-module.exports = { URL_API, URL_RELEASES, partes, masNueva, nuevaDe };
+// One check: with `activo()` false (Settings) nothing is asked. → { version, url } or null. Network errors are thrown.
+async function revisar({ activo, traer, actual }) {
+  if (!activo()) return null;
+  const r = await traer(URL_API, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'Paddock' }, signal: AbortSignal.timeout(15000) });
+  return r.ok ? nuevaDe(actual, await r.json()) : null;
+}
+
+module.exports = { URL_API, URL_RELEASES, partes, masNueva, nuevaDe, revisar };

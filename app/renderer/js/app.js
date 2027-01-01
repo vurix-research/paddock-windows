@@ -541,7 +541,7 @@ loops = crearLoops({ consolas, avisar: avisoT4, notificar: (t, x) => window.padd
 // Agents in outside terminals are never signalled. Not on Windows (no POSIX signals): the control stays, disabled, with the reason.
 filas = crearFilasUi({ consolas, externas: () => externasUi, loopDe: (c) => loops.loopDe(c), avisar: avisoT4, notificar: (t, x) => window.paddock.avisar(t, x), alCambiar: () => { guardarLuego(); } });
 freno = crearFreno(loops.motor);
-const sinFreno = false;   // paddock-win: Pause all works on Windows too (NtSuspendProcess, main/congelar.js)
+const sinFreno = false;   // paddock-windows: Pause all works on Windows too (NtSuspendProcess, main/congelar.js)
 let frenando = false;
 function pintarFreno() {
   const b = $('#b-pausa'); if (!b || !freno) return;
@@ -629,7 +629,7 @@ function encuadreDeArranque() {
   setTimeout(fin, 6000);
 }
 presets = crearPresets({ consolas, espacios, tablero, selector, equipos, encuadrar: () => encuadrarTodo() });
-mapa = crearMapa({ consolas, espacios, equipos, home, alIr: (c) => (externasUi.tarjetas().includes(c) ? saltarAExterna(c) : consolas.irA(c)), loops, externas: externasUi, alOrdenar: () => ordenarTablero() });
+mapa = crearMapa({ consolas, espacios, equipos, home, alIr: (c) => (externasUi.tarjetas().includes(c) ? saltarAExterna(c) : consolas.irA(c)), loops, externas: externasUi, alOrdenar: () => ordenarTablero(), resumenActivo: () => estado.ajustes.resumenIA === true });
 // Radio: every pending permission or question in one tray, answered without opening the terminal. Keys go by the road each card already
 // uses: the pty of a Paddock console, paddock-run for an outside session.
 const carpetaCorta = (r) => String(r || '').replace(/\/+$/, '').split('/').pop() || '';
