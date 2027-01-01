@@ -25,7 +25,7 @@ const fetchFalso = (cuerpo = {}, pedidos = []) => async (url, { signal } = {}) =
 };
 
 test('settings: "local" mode and a known language survive; anything else falls back', () => {
-  assert.strictEqual(A.limpiar({}).voz.idioma, 'en', 'dictation is English by default (paddock-win)');
+  assert.strictEqual(A.limpiar({}).voz.idioma, 'en', 'dictation is English by default (paddock-windows)');
   const v = A.limpiar({ voz: { modo: 'local', idioma: 'es' } }).voz;
   assert.strictEqual(v.modo, 'local'); assert.strictEqual(v.idioma, 'es');
   assert.strictEqual(V.limpiarVoz({ modo: 'local', idioma: 'xx' }).idioma, 'en');

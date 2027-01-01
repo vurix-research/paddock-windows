@@ -228,7 +228,7 @@ test('.gitignore, LICENSE and package.json are ready for packaging', () => {
   assert.strictEqual(pkg.license, 'MIT');
   assert.deepStrictEqual(pkg.build.linux.target.map((t) => (typeof t === 'string' ? t : t.target)).sort(), ['AppImage', 'deb', 'rpm', 'tar.gz']);
   assert.ok(!pkg.build.mac, 'no macOS target');
-  // paddock-win: Windows installer (NSIS) and a portable zip, x64. win.files replaces the shared list too: it must repeat every rule.
+  // paddock-windows: Windows installer (NSIS) and a portable zip, x64. win.files replaces the shared list too: it must repeat every rule.
   assert.deepStrictEqual(pkg.build.win.target.map((t) => t.target).sort(), ['nsis', 'zip']);
   for (const x of pkg.build.files) assert.ok(pkg.build.win.files.includes(x), `win.files repeats ${x}`);
   // `npm run dist` goes through prueba/dist.js, a thin wrapper around electron-builder.
