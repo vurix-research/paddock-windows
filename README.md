@@ -58,7 +58,7 @@ npm start
 
 ## Linux
 
-The Linux version (.deb, .rpm, AppImage, AUR) lives in [paddock-linux](https://github.com/vurix-research/paddock-linux). This repo keeps the shared code and its Linux unit tests as a control.
+The Linux version (.deb, .rpm, AppImage, Arch PKGBUILD) lives in [paddock-linux](https://github.com/vurix-research/paddock-linux). This repo keeps the shared code and its Linux unit tests as a control.
 
 ## Why it exists
 
